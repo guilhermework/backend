@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Painel de Alunos</title>
+
+    <style>
+        .table-container {
+            overflow-x: auto;
+        }
+
+        @media print {
+            .form-section,
+            .btn-pdf,
+            th:last-child,
+            td.actions {
+                display: none !important;
+            }
+
+            .container,
+            .list-section {
+                width: 100% !important;
+                max-width: none !important;
+                box-shadow: none !important;
+            }
+
+            main {
+                display: block !important;
+            }
+
+            .table-container {
+                overflow: visible;
+            }
+
+            table {
+                width: 100%;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Painel de Alunos</h1>
+            <p>Demonstração de CRUD Frontend/Backend (Node.js)</p>
+
+            <button
+                type="button"
+                class="btn-pdf"
+                onclick="window.print()"
+                style="margin-top: 1rem; padding: 10px 20px;
+                font-weight: bold; cursor: pointer; border-radius: 8px;
+                border: none; background: white;
+                color: var(--primary-color);"
+            >
+                Imprimir / Salvar PDF
+            </button>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <h2>Novo Aluno</h2>
+
+                <form id="aluno-form">
+                    <input type="hidden" id="aluno-id">
+
+                    <div class="input-group">
+                        <label for="nome">Nome Completo</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            required
+                            placeholder="Ex: João da Silva"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">E-mail</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="Ex: joao@email.com"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="curso">Curso</label>
+                        <select id="curso" name="curso" required>
+                            <option value="">Selecione um curso...</option>
+                            <option value="Análise de Sistemas">
+                                Análise de Sistemas
+                            </option>
+                            <option value="Engenharia de software">
+                                Engenharia de Software
+                            </option>
+                            <option value="Ciência da Computação">
+                                Ciência da Computação
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cpf">CPF</label>
+                        <input
+                            type="text"
+                            id="cpf"
+                            name="cpf"
+                            inputmode="numeric"
+                            maxlength="11"
+                            minlength="11"
+                            pattern="[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}"
+                            title="Digite os 11 números do CPF."
+                            required
+                            placeholder="000.000.000-00"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cep">CEP</label>
+                        <input
+                            type="text"
+                            id="cep"
+                            name="cep"
+                            inputmode="numeric"
+                            maxlength="8"
+                            pattern="[0-8]{5}-?[0-8]{3}"
+                            title="Digite os 8 números do CEP."
+                            required
+                            placeholder="72839-000"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="telefone">Telefone</label>
+                        <input
+                            type="tel"
+                            id="telefone"
+                            name="telefone"
+                            required
+                            placeholder="(61) 99967-7330"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="unidade">Unidade</label>
+                        <input
+                            type="text"
+                            id="unidade"
+                            name="unidade"
+                            required
+                            placeholder="Paulo Renato de Souza"
+                        >
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="btn-cancel" style="display: none;">
+                            Cancelar Edição
+                        </button>
+
+                        <button type="submit" class="btn-save" id="btn-save">
+                            Salvar Aluno
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="list-section">
+                <h2>Alunos Cadastrados</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Curso</th>
+                                <th>CPF</th>
+                                <th>CEP</th>
+                                <th>Telefone</th>
+                                <th>Unidade</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="alunos-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

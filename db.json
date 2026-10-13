@@ -1,0 +1,46 @@
+{
+  "alunos": [
+    {
+      "id": 1,
+      "nome": "teste",
+      "email": "teste@hotmail.com",
+      "curso": "Engenharia de software"
+    },
+    {
+      "id": 2,
+      "nome": "sdsadasD@",
+      "email": "dasdsa@dasds",
+      "curso": "Análise de Sistemas",
+      "telefone": "4214214",
+      "cep": "23425223",
+      "unidade": "fsafasf"
+    },
+    {
+      "id": 3,
+      "nome": "dmskoadiosaj0odasda",
+      "email": "disajdioasD@dsand",
+      "curso": "Análise de Sistemas",
+      "telefone": "61995662684",
+      "cep": "72887832",
+      "unidade": "sdadsa"
+    },
+    {
+      "id": 4,
+      "nome": "fdsfsd",
+      "email": "dsf2rfsaf@fasfa",
+      "curso": "Análise de Sistemas",
+      "telefone": "444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+      "cep": "66666666",
+      "unidade": "fdsfdsfd"
+    },
+    {
+      "id": 5,
+      "nome": "fdsfsd",
+      "email": "dsf2rfsaf@fasfa",
+      "curso": "Engenharia de software",
+      "telefone": "4432432423",
+      "cep": "22222222",
+      "unidade": "fdsfdsfd"
+    }
+  ]
+}
