@@ -49,7 +49,7 @@ function validarAluno(body) {
     }
 
     if (!aluno.nome || !aluno.email || !aluno.curso || !aluno.cep || !aluno.telefone || !aluno.unidade) {
-        return { erro: 'Nome, e-mail e curso são obrigatórios!' };
+        return { erro: 'Preencha nome, e-mail, curso, telefone, CEP e unidade.' };
     }
 
     return { aluno };
